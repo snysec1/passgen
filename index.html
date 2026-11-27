@@ -15,7 +15,7 @@
   <main class="app">
     <header class="app-header">
       <h1>Password Generator</h1>
-      <p class="tagline">Generated on your device with the Web Crypto API.</p>
+      <p class="tagline">Generates passwords in your familiar personal pattern.</p>
     </header>
 
     <section class="output-card" aria-labelledby="output-heading">
@@ -34,16 +34,6 @@
 
     <section class="settings-card" aria-labelledby="settings-heading">
       <h2 id="settings-heading">Settings</h2>
-
-      <div class="mode-row">
-        <label class="switch" for="familiar-toggle">
-          <input type="checkbox" id="familiar-toggle" role="switch" aria-describedby="familiar-desc">
-          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
-          <span class="switch-label">Familiar</span>
-        </label>
-      </div>
-      <p id="familiar-desc" class="mode-desc" hidden>Generates passwords in your familiar personal pattern.</p>
-
       <div class="field">
         <div class="field-head">
           <label for="length-range" id="length-label">Length</label>
@@ -52,15 +42,6 @@
         <input type="range" id="length-range" aria-labelledby="length-label">
         <p class="hint" id="length-hint"></p>
       </div>
-
-      <fieldset id="standard-options" class="options">
-        <legend>Character types</legend>
-        <label class="check"><input type="checkbox" id="opt-upper" checked> Uppercase (A–Z)</label>
-        <label class="check"><input type="checkbox" id="opt-lower" checked> Lowercase (a–z)</label>
-        <label class="check"><input type="checkbox" id="opt-numbers" checked> Numbers (0–9)</label>
-        <label class="check"><input type="checkbox" id="opt-symbols" checked> Symbols (!@#$…)</label>
-        <label class="check check-sep"><input type="checkbox" id="opt-ambiguous"> Exclude ambiguous characters (I l 1 | O 0 o)</label>
-      </fieldset>
     </section>
 
     <section class="history-card" aria-labelledby="history-heading">

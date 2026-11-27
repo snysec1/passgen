@@ -1,27 +1,44 @@
 # Password Generator
 
-A static, offline-capable password generator. Plain HTML, CSS and JavaScript. No backend, no frameworks, no analytics and no network requests. A Content-Security-Policy (`connect-src 'none'`) blocks the page from making any requests.
+A static password generator that makes passwords in one fixed personal format. Plain HTML, CSS and JavaScript. No backend, no frameworks, no analytics and no network requests. A Content-Security-Policy (`connect-src 'none'`) blocks the page from making any requests.
 
-## Features
+Live: https://snysec1.github.io/passgen/
 
-- **Standard mode**: 8–64 characters, with toggles for uppercase, lowercase, numbers and symbols, plus an option to exclude ambiguous characters (`I l 1 | O 0 o`). Every selected character type appears at least once.
-- **Familiar mode**: `[3-letter prefix][2-digit number 10–99][lowercase letters]!!`, 8–16 characters (default 12).
+## Format
+
+```
+[prefix][2-digit number][lowercase letters]!!
+```
+
+| Part      | Rule                                                                                       |
+|-----------|--------------------------------------------------------------------------------------------|
+| Prefix    | One of `Hdd Pss Krr Qxx Qpp Ftt Jaa Lmm Gpp Smm Bhh Vnn Mkk Trr Dpp`                        |
+| Number    | `10`–`99`                                                                                  |
+| Filler    | Lowercase `a`–`z`, enough to reach the chosen length                                       |
+| Ending    | `!!`, the only special characters used                                                     |
+| Length    | 8, 10, 12, 14 or 16 characters (default 12)                                                |
+
+Examples: `Hdd28o!!` (8), `Qpp47rnx!!` (10), `Hdd10brpdl!!` (12), `Hdd14rgomxcf!!` (14), `Hdd12skenmnbsq!!` (16).
+
+## How it works
+
 - All randomness comes from `window.crypto.getRandomValues()`, with rejection sampling to avoid modulo bias. `Math.random()` is never used.
 - Recent-password history is kept **in memory only**. The app uses no localStorage, sessionStorage, cookies or IndexedDB, so refreshing the page erases the history.
-- A strength meter shows estimated entropy, assuming an attacker already knows the format.
-- Responsive layout, keyboard accessible, and light/dark themes that follow your system setting.
+- A strength meter shows estimated entropy, assuming an attacker knows the format.
 
-## Security note on Familiar mode
+## Security note
 
-Familiar mode trades strength for memorability. Assuming an attacker knows the format:
+This repository is public, so the format is public. Assuming an attacker knows it:
 
 | Length | Estimated entropy |
 |-------:|------------------:|
 | 8      | ~15 bits          |
+| 10     | ~24 bits          |
 | 12     | ~34 bits          |
+| 14     | ~43 bits          |
 | 16     | ~53 bits          |
 
-For comparison, a 16-character Standard password using all four character types has about 105 bits. Use Standard mode, or a password manager, for anything important.
+For comparison, a random 16-character password using all character types has about 105 bits. Use a password manager for important accounts.
 
 ## Run locally
 
@@ -29,25 +46,7 @@ Open `index.html` in any modern browser. No build step or server is needed.
 
 ## Deploy to GitHub Pages
 
-1. **Create a repository.** On GitHub, click **New repository**, give it a name (for example `password-generator`), and create it. Free accounts can only use GitHub Pages with public repositories.
-2. **Add the app files.** Upload `index.html`, `styles.css`, `script.js` and `README.md` to the root of the `main` branch, either with **Add file → Upload files** or with git:
-   ```bash
-   git init
-   git add index.html styles.css script.js README.md
-   git commit -m "Add password generator"
-   git branch -M main
-   git remote add origin https://github.com/USERNAME/REPOSITORY-NAME.git
-   git push -u origin main
-   ```
-3. **Enable GitHub Pages.** In the repository, go to **Settings → Pages**. Under **Build and deployment**, set **Source** to **Deploy from a branch**, then choose the `main` branch and the `/ (root)` folder, and click **Save**.
-4. **Open the site.** After a minute or two, the site is live at:
-   `https://USERNAME.github.io/REPOSITORY-NAME/`
-
-## Files
-
-| File         | Purpose                                 |
-|--------------|-----------------------------------------|
-| `index.html` | Markup and Content-Security-Policy      |
-| `styles.css` | Layout and theming                      |
-| `script.js`  | Generation logic and UI (Web Crypto)    |
-| `README.md`  | This document                           |
+1. Create a GitHub repository.
+2. Add `index.html`, `styles.css`, `script.js` and `README.md` to the root of the `main` branch.
+3. Go to **Settings → Pages**, set **Source** to **Deploy from a branch**, choose `main` and `/ (root)`, then click **Save**.
+4. After a minute or two, open `https://USERNAME.github.io/REPOSITORY-NAME/`.
